@@ -1,0 +1,17 @@
+                                                   The Jenner System            06:49 Wednesday, December 30, 2026     1
+
+                                                                             raw_       last_
+                           Obs    full_name          phone         DOB       score      name
+
+                            1     Smith, john       000-1234    9/23/2007    88         Smith
+                            2     doe: jane         408-5555    1/5/2006     missing    doe
+                            3     lee, ann marie    000-9876    12/1/2007    95         lee
+
+                                                   The Jenner System            06:49 Wednesday, December 30, 2026     2
+
+                                                                                  raw_
+                                Obs    full_name          phone         DOB       score
+
+                                 1     Smith, john       000-1234    9/23/2007     88
+                                 2     lee, ann marie    000-9876    12/1/2007     95
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_do_loops",
+  "source_file": "section_8_Processing_data_with_do_loop.sas",
+  "source_blob_sha": "c5b5ec85062420a7bbcd0796a1a878fd9f79f48e",
+  "source_commit": "0ceec45d8782eac4bfa4181085c5d2d842dfcf66",
+  "notes": "DO loops, DO UNTIL/WHILE, sum statements; unused PROC IMPORT of the xlsx workbook omitted, rest unmodified"
+}

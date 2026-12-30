@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_character_functions",
+  "source_file": "section_6_Use_SAS_function_to_manipulate_character_numeric.sas",
+  "source_blob_sha": "7d1f51eefd5f5f467f5d267cd61fb7b5f1633393",
+  "source_commit": "0ceec45d8782eac4bfa4181085c5d2d842dfcf66",
+  "notes": "SCAN, SUBSTR, TRIM/CATX, INDEX, case functions, TRANWRD; xlsx PROC IMPORT calls replaced by one inline datalines stand-in"
+}

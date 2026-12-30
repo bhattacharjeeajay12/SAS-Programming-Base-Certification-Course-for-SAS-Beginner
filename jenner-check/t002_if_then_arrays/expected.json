@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T06:49:21.282006Z",
+  "_captured_run_id": "r_eb1c24220dd44343814651b85f1ba7bf",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SCORE_DATA_0 has 6 observations and 4 variables.",
+    "NOTE: The data set WORK.SCORE_DATA_1 has 6 observations and 6 variables.",
+    "NOTE: The data set WORK.SCORE_DATA_IF_THEN has 6 observations and 10 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

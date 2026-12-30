@@ -1,0 +1,193 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Section 6 (character functions): SCAN, SUBSTR, TRIM/CATX, INDEX,
+5             case functions, TRANWRD. Chara_data1/Chara_data2 stand-ins. */
+6          data score_data0;
+7          	length full_name $30 phone $10 DOB $10 raw_score $8;
+8          	input full_name & $30. phone $ DOB $ raw_score $;
+9          	datalines;
+13         ;
+14         run;
+
+NOTE: The data set WORK.SCORE_DATA0 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16         data scoredata2;
+17         	set score_data0;
+18         	last_name = SCAN(full_name, 1, ',: ');
+19         run;
+
+NOTE: There were 3 observations read from the data set WORK.SCORE_DATA0.
+NOTE: The data set WORK.SCOREDATA2 has 3 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         proc print data=scoredata2;
+22         run;
+
+NOTE: There were 3 observations read from the data set WORK.SCOREDATA2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         DATA score_data1;
+25         	set score_data0;
+26         	Exchange = SUBSTR(phone, 1, 3);  /* EXTRACT */
+27         RUN;
+
+NOTE: There were 3 observations read from the data set WORK.SCORE_DATA0.
+NOTE: The data set WORK.SCORE_DATA1 has 3 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29         DATA score_data2;
+30         	set score_data1;
+31         	if Exchange = '000' then SUBSTR(phone, 1, 3)='408'; /* REPLACE */
+32         RUN;
+
+NOTE: There were 3 observations read from the data set WORK.SCORE_DATA1.
+NOTE: The data set WORK.SCORE_DATA2 has 3 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         data score_data1;
+35         	set score_data0;
+36         	last_name = SCAN(full_name, 1, ',: ');
+37         	first_name = SCAN(full_name, 2, ',: ');
+38         run;
+
+NOTE: There were 3 observations read from the data set WORK.SCORE_DATA0.
+NOTE: The data set WORK.SCORE_DATA1 has 3 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         data score_data2;
+41         	set score_data1;
+42         	student_name1 =  trim(last_name) || ', ' || trim(first_name);
+43
+44         	length student_name2 $25.;
+45         	student_name2 = catx(', ', last_name, first_name);
+46         run;
+
+NOTE: There were 3 observations read from the data set WORK.SCORE_DATA1.
+NOTE: The data set WORK.SCORE_DATA2 has 3 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+47
+48         data score_data1;
+49         	set score_data0;
+50         	index_num = index(phone, '408');
+51         run;
+
+NOTE: There were 3 observations read from the data set WORK.SCORE_DATA0.
+NOTE: The data set WORK.SCORE_DATA1 has 3 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53         data score_data1;
+54         	set score_data0;
+55         	up_name = upcase(full_name);
+56         	low_name = lowcase(full_name);
+57         	prop_name = propcase(full_name);
+58         run;
+
+NOTE: There were 3 observations read from the data set WORK.SCORE_DATA0.
+NOTE: The data set WORK.SCORE_DATA1 has 3 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         data score_data1;
+61         	set score_data0;
+62         	length phone_update $10.;
+63         	phone_update = TRANWRD(phone, '000', '408');
+64         run;
+
+NOTE: There were 3 observations read from the data set WORK.SCORE_DATA0.
+NOTE: The data set WORK.SCORE_DATA1 has 3 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66         DATA scoredata1;
+67         	set score_data0;
+68         	DOB_year = SCAN(DOB, 3, '/');
+69         	DOB_day = SCAN(DOB, 2, '/' );
+70         	DOB_Month = substr(DOB, 1, 1);
+71         run;
+
+NOTE: There were 3 observations read from the data set WORK.SCORE_DATA0.
+NOTE: The data set WORK.SCOREDATA1 has 3 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         DATA scoredata2;
+74         	set scoredata1;
+75         	DOB_new1 = trim (DOB_year) || ',' || trim(DOB_Month) || ',' || trim(DOB_day);
+76         	DOB_new2 = catx(',', DOB_year, DOB_Month, DOB_day);
+77         run;
+
+NOTE: There were 3 observations read from the data set WORK.SCOREDATA1.
+NOTE: The data set WORK.SCOREDATA2 has 3 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+78
+79         DATA CD2;
+80         	set score_data0;
+81         	where index(DOB, '2007') NE 0;
+82         run;
+
+NOTE: There were 2 observations read from the data set WORK.SCORE_DATA0.
+      WHERE INDEX(DOB, '2007') not = 0;
+NOTE: The data set WORK.CD2 has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+83
+84         proc print data=CD2;
+85         run;
+
+NOTE: There were 2 observations read from the data set WORK.CD2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

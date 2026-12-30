@@ -1,0 +1,284 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* ================================================ */
+5          /* SECTION -8 : Process data using do loop  */
+6          /* ===============================================  */
+7          /* 1. Constructing Do Loops - Part-1 */
+8          /* 2. Constructing Do Loops - Part-2 - Using Output */
+9          /* 3. Conditionally Executing Do Loops using Do Loops using Do Until and Do While*/
+10         /* 4. Using Conditional Clause with the iterative Do Statement*/
+11         /* 5. Quiz*/
+12         /* ===============================================  */
+13
+14         %let path = /folders/myshortcuts/datasets/Data_201902/ ;
+15
+16         /* PROC IMPORT of the SAS date workbook omitted: its output was not used below */
+17
+18
+19         /*-------------------------------------------*/
+20         /* 1. Constructing Do Loops - Part-1 */
+21         /*-------------------------------------------*/
+22         data earning1;
+23         	interest = 0.375;
+24         	total=100;
+25
+26         	year + 1;
+27         	total + interest * Total;
+28
+29         	year + 1;
+30         	total + interest * Total;
+31
+32         	year + 1;
+33         	total + interest * Total;
+34
+35         	format total dollar10.2;
+36         run;
+
+NOTE: The data set WORK.EARNING1 has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         data earning2;
+39         	interest = 0.375;
+40         	total=100;
+41         	do year=1 to 3;
+42         		total = total*interest;
+43         	end;
+44         	format total dollar10.2;
+45         run;
+
+NOTE: The data set WORK.EARNING2 has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         data earning3 (drop=counter);
+48         	interest = 0.375;
+49         	total=100;
+50         	do counter=1 to 3;
+51         		total = total*interest;
+52         		year+1;
+53         		output;
+54         	end;
+55         	format total dollar10.2;
+56         run;
+
+NOTE: The data set WORK.EARNING3 has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         /*-------------------------------------------*/
+59         /* 2. Constructing Do Loops - Part-2 - Using Output */
+60         /*-------------------------------------------*/
+61         data earning3;
+62         	interest = 0.375;
+63         	total=100;
+64         	do year=1 to 3;
+65         		total = total*interest;
+66         		output;
+67         	end;
+68         	format total dollar10.2;
+69         run;
+
+NOTE: The data set WORK.EARNING3 has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         /*-------------------------------------------------------------------------------*/
+72         /* 3. Conditionally Executing Do Loops using Do Loops using Do Until and Do While*/
+73         /*-------------------------------------------------------------------------------*/
+74
+75         /*want to know how many years it will take to earn $50,000
+76         if you deposit $2,000 each year into an account that earns 10% interest.
+77         The DATA step below uses a DO UNTIL statement to perform
+78         the calculation until $50,000 is reached. Each iteration of
+79         the DO loop represents one year.*/
+80
+81         data invest;
+82         	do until(capital>=50000);
+83         		capital + 2000;
+84         		capital + capital*0.10;
+85         		year+1;
+86         	end;
+87         run;
+
+NOTE: The data set WORK.INVEST has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88
+89
+90         /*During each iteration of the DO loop,
+91         	2000 is added to the value of Capital to reflect the annual deposit
+92         of $2,000
+93         	10% interest is added to Capital
+94         	the value of Year is incremented by 1.
+95         Because there is no index variable in the DO UNTIL statement,
+96         the variable Year is created in a sum statement
+97         to count the number of iterations of the DO loop.
+98         This program produces a data set that contains the single observation.
+99         To accumulate more than $50,000 in capital requires 13 years
+100        (and 13 iterations of the DO loop). */
+101        /*DO WHILE*/
+102        data invest;
+103           do while(Capital>=50000);
+104              capital+2000;
+105              capital+capital*.10;
+106              Year+1;
+107           end;
+108        run;
+
+NOTE: The data set WORK.INVEST has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+109        /*in this program, because the value of Capital is initially zero,
+110        which is less than50,000, the DO loop does not execute.*/
+111
+112
+113        /*-------------------------------------------------------------------------------*/
+114        /* 4. Using Conditional Clause with the iterative Do Statement*/
+115        /*-------------------------------------------------------------------------------*/
+116        /*Using Conditional Clauses with the Iterative DO Statement*/
+117
+118        /*In this DATA step,
+119        Suppose I want to limit the number of years I
+120        invest my capital to 10 years. And Add the UNTIL expression
+121        to deternime years it takes for an investment to reach $50,000)
+122        to further control the number of iterations.
+123
+124        This iterative DO statement enables you to execute the DO loop
+125        until Capital is greater than or equal to 50000 or until
+126        the DO loop executes ten times, whichever occurs first.*/
+127
+128        data invest;
+129           do year=1 to 10 until(Capital>=50000);
+130              capital+2000;
+131              capital+capital*.10;
+132              output;
+133           end;
+134           if year=11 then year=10;
+135        run;
+
+NOTE: The data set WORK.INVEST has 10 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+136        /*In this case, the DO loop stops executing after ten iterations,
+137        and the value of Capital never reaches 50000. */
+138
+139
+140        data invest;
+141           do year=1 to 10 until(Capital>=50000);
+142              capital+4000;
+143              capital+capital*.10;
+144              output;
+145           end;
+146           if year=11 then year=10;
+147        run;
+
+NOTE: The data set WORK.INVEST has 8 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+148
+149        /*If you increase the amount added to Capital each year to 4000,
+150         the DO loop stops executing after the eighth iteration
+151         when the value of Capital exceeds 50000.*/
+152
+153        /*=========================================================================*/
+154        /*
+155        Coding Exercise
+156
+157        1. compute each year's salary you will have
+158        if you start with $60,000 at a 3% increase rate per year for 5 years.
+159        2. Conditionally Executing DO Loops:
+160        how many years it will take the salary to reach $100,000 per year
+161        if the salary increase 3% each year, again the initial salary is $60,000.*/
+162        /*=========================================================================*/
+163
+164        data invest;
+165           salary = 60000;
+166           output;
+167           do year=1 to 5 ;
+168              salary + salary *.3;
+169              output;
+170           end;
+171           if year=6 then year=5;
+172        run;
+
+NOTE: The data set WORK.INVEST has 6 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+173
+174        data invest;
+175        	salary = 60000;
+176        	year = 1;
+177        	output;
+178        	do while(salary<100000);
+179        		salary + salary *.3;
+180        		year = year+1;
+181        		output;
+182        	end;
+183        run;
+
+NOTE: The data set WORK.INVEST has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
