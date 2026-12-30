@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_if_then_arrays",
+  "source_file": "section_4_work_with_data.sas",
+  "source_blob_sha": "e990d6f42f8da86f78c4baee3817cd10d0b74e45",
+  "source_commit": "0ceec45d8782eac4bfa4181085c5d2d842dfcf66",
+  "notes": "if/then/else, subsetting IF/DELETE, arrays; xlsx PROC IMPORT calls replaced by small inline datalines stand-ins"
+}

@@ -1,0 +1,9 @@
+                                                   The Jenner System            06:49 Wednesday, December 30, 2026     1
+
+                                                                                          avg_
+                          Obs    score1    score2    score3    NS1    NS2    NS3    i    score
+
+                           1        90       777        85      90      .     85    4     87.5
+                           2       777        70        80       .     70     80    4     75.0
+                           3        60        65       777      60     65      .    4     62.5
+
